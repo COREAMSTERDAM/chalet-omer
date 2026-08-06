@@ -24,3 +24,149 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+/* FullCalendar donkere stijl met duidelijke dagkaders */
+.calendar-dark {
+  --fc-page-bg-color: #0f172a;
+  --fc-neutral-bg-color: #111827;
+  --fc-neutral-text-color: #cbd5e1;
+  --fc-border-color: #475569;
+  --fc-button-text-color: #f8fafc;
+  --fc-button-bg-color: #1e293b;
+  --fc-button-border-color: #475569;
+  --fc-button-hover-bg-color: #334155;
+  --fc-button-hover-border-color: #64748b;
+  --fc-button-active-bg-color: #475569;
+  --fc-button-active-border-color: #64748b;
+  --fc-event-bg-color: #2563eb;
+  --fc-event-border-color: #2563eb;
+  --fc-event-text-color: #ffffff;
+  --fc-today-bg-color: rgba(51, 65, 85, 0.6);
+  --fc-list-event-hover-bg-color: #1e293b;
+}
+
+.calendar-dark .fc {
+  color: #e2e8f0;
+}
+
+/* Werkbalk */
+.calendar-dark .fc .fc-toolbar {
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.calendar-dark .fc .fc-toolbar-title {
+  color: #f8fafc;
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+.calendar-dark .fc .fc-toolbar-chunk:last-child {
+  margin-left: auto;
+  text-align: right;
+}
+
+/* Kalenderkaders */
+.calendar-dark .fc-theme-standard .fc-scrollgrid {
+  border: 1px solid #475569;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.calendar-dark .fc-theme-standard td,
+.calendar-dark .fc-theme-standard th {
+  border: 1px solid #475569;
+}
+
+.calendar-dark .fc .fc-col-header-cell {
+  background-color: #1e293b;
+}
+
+.calendar-dark .fc .fc-col-header-cell-cushion {
+  color: #f8fafc;
+  display: block;
+  font-weight: 700;
+  padding: 0.65rem 0.4rem;
+}
+
+.calendar-dark .fc .fc-daygrid-day {
+  background-color: #0f172a;
+  min-height: 7rem;
+}
+
+.calendar-dark .fc .fc-daygrid-day-frame {
+  min-height: 7rem;
+  padding: 0.25rem;
+}
+
+.calendar-dark .fc .fc-daygrid-day-top {
+  justify-content: flex-end;
+}
+
+.calendar-dark .fc .fc-daygrid-day-number {
+  color: #e2e8f0;
+  font-weight: 600;
+  padding: 0.45rem;
+}
+
+.calendar-dark .fc .fc-day-other {
+  background-color: #0b1220;
+}
+
+.calendar-dark .fc .fc-day-other .fc-daygrid-day-number {
+  color: #64748b;
+}
+
+.calendar-dark .fc .fc-day-today {
+  background-color: rgba(51, 65, 85, 0.65) !important;
+}
+
+.calendar-dark .fc .fc-timegrid-col,
+.calendar-dark .fc .fc-timegrid-slot {
+  background-color: #0f172a;
+}
+
+.calendar-dark .fc .fc-timegrid-axis-cushion,
+.calendar-dark .fc .fc-timegrid-slot-label-cushion {
+  color: #cbd5e1;
+}
+
+.calendar-dark .fc .fc-event {
+  border-radius: 0.4rem;
+  padding: 0.1rem 0.25rem;
+}
+
+.calendar-dark .fc .fc-button:focus {
+  box-shadow: 0 0 0 3px rgba(100, 116, 139, 0.35);
+}
+
+@media (max-width: 700px) {
+  .calendar-dark .fc .fc-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .calendar-dark .fc .fc-toolbar-chunk,
+  .calendar-dark .fc .fc-toolbar-chunk:last-child {
+    display: flex;
+    justify-content: center;
+    margin-left: 0;
+    text-align: center;
+  }
+
+  .calendar-dark .fc .fc-toolbar-title {
+    text-align: center;
+  }
+
+  .calendar-dark .fc .fc-daygrid-day-frame {
+    min-height: 5.5rem;
+  }
+}
+
+/* Kalender-icoon van datetime-local wit maken in donkere modus */
+input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: 0.9;
+  cursor: pointer;
+}

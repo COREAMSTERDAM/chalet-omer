@@ -50,3 +50,28 @@ export async function togglePerson(formData: FormData) {
 
   revalidatePath("/personen");
 }
+
+export async function deletePerson(formData: FormData) {
+  const id = String(formData.get("id") ?? "");
+
+  if (!id) {
+    throw new Error("Persoon ontbreekt.");
+  }
+
+  const supabase = await createClient();
+
+  const { error } = await supabase
+    .from("people")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    console.error(error);
+
+    throw new Error(
+      "De persoon kon niet worden verwijderd. Mogelijk bestaan er nog reservaties voor deze persoon."
+    );
+  }
+
+  revalidatePath("/personen");
+}
