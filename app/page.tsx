@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function HomePage() {
   return (
     <main className="min-h-screen bg-slate-50 p-6">
@@ -14,6 +16,13 @@ export default function HomePage() {
           <p className="mt-2 text-slate-600">
             Bekijk en beheer de verblijven in het vakantiehuis.
           </p>
+
+          <Link
+            href="/personen"
+            className="mt-5 inline-block rounded-lg bg-slate-900 px-5 py-3 font-medium text-white hover:bg-slate-700"
+          >
+            Personen beheren
+          </Link>
         </header>
 
         <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
