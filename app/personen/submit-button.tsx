@@ -11,7 +11,7 @@ export default function SubmitButton() {
       disabled={pending}
       className="rounded-lg bg-slate-900 px-5 py-3 font-medium text-white transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-50"
     >
-      {pending ? "Opslaan..." : "Naam toevoegen"}
+      {pending ? "Opslaan..." : "Naam toevoegeaaaan"}
     </button>
   );
 }
