@@ -101,6 +101,12 @@ export default async function HomePage() {
             >
               Reservaties beheren
             </Link>
+            <Link
+  href="/kalender"
+  className="rounded-lg bg-violet-600 px-5 py-3 font-medium text-white transition hover:bg-violet-500"
+>
+  Kalender bekijken
+</Link>
           </div>
         </header>
 
@@ -251,6 +257,7 @@ export default async function HomePage() {
                     >
                       Beheren →
                     </Link>
+                    
                   </article>
                 );
               })}
